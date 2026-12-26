@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<title>Para Mi amor</title>
+<meta property="og:title" content="Para Fergie">
+<meta property="og:description" content="Hay algo esperándote.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090909;--ink:#efe6da;--soft:#b9aea2;--rose:#e9a0b4;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(60% 40% at 50% 42%,#e9a0b414,transparent 70%),radial-gradient(40% 30% at 15% 80%,#9b7bd40d,transparent),radial-gradient(40% 30% at 85% 15%,#f2c96d0b,transparent)}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;overflow-y:auto;overflow-x:hidden;padding:calc(20px + env(safe-area-inset-top)) 22px calc(20px + env(safe-area-inset-bottom));opacity:0;visibility:hidden;transition:opacity 1.1s,visibility 1.1s}
+.screen.on{opacity:1;visibility:visible}
+#hola>div{margin:auto 0;max-width:34rem}
+#hola.on>div>*{animation:in 1.6s both}
+#hola.on>div>:nth-child(2){animation-delay:.5s}#hola.on>div>:nth-child(3){animation-delay:1.1s}#hola.on>div>:nth-child(4){animation-delay:1.7s}#hola.on>div>:nth-child(5){animation-delay:2.3s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h1{font-size:clamp(4.5rem,24vw,8rem);font-weight:400;font-style:italic;line-height:1.05;text-shadow:0 0 32px #e9a0b466}
+p{font-size:1.25rem;line-height:1.55;color:var(--soft)}
+.intro{font-style:italic}.lead{color:var(--ink);font-size:1.45rem;margin:12px 0 18px}
+button,.link{font:500 1.2rem "Cormorant Garamond",Georgia,serif;color:var(--ink);background:#141214;border:1px solid #e9a0b455;border-radius:12px;padding:12px 40px;cursor:pointer;box-shadow:0 0 22px #e9a0b41f;transition:.35s;text-decoration:none}
+button:hover,.link:hover{border-color:var(--rose);box-shadow:0 0 30px #e9a0b44d;transform:translateY(-2px)}
+button:active{transform:scale(.96);background:#211a1e}
+:focus-visible{outline:2px solid var(--rose);outline-offset:4px}
+#hola button{margin-top:28px}
+#ramo{overflow:hidden;padding-left:0;padding-right:0}
+canvas{flex:1;min-height:0;width:100%;max-width:900px;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#ramo p{font-size:1.05rem;margin:2px 16px 12px;font-style:italic}
+#libro>.msg{margin:auto;max-width:28rem}
+#libro h2{font-weight:400;font-style:italic;font-size:2.2rem;margin-bottom:14px}
+#libro iframe{flex:1;width:100%;max-width:1000px;border:1px solid #e9a0b433;border-radius:10px;margin-bottom:12px}
+#libro button,#libro .link{margin:14px 6px 0;font-size:1.05rem;padding:9px 22px;display:inline-block}
+#veil{position:fixed;inset:0;display:grid;place-items:center;background:#090909f2;perspective:1100px;opacity:0;pointer-events:none;transition:opacity .7s;z-index:5}
+#veil.on{opacity:1;pointer-events:auto}
+.book{width:min(52vw,230px);aspect-ratio:3/4;position:relative;transform-style:preserve-3d;transition:transform 2s cubic-bezier(.6,0,.3,1)}
+.page,.cover{position:absolute;inset:0;border-radius:3px 12px 12px 3px}
+.page{background:radial-gradient(circle at 0 50%,#fff8e6,#d9c7a6);box-shadow:0 0 70px #ffe2ad66}
+.cover{display:grid;place-items:center;background:linear-gradient(120deg,#2a141d,#4a2231);border:1px solid #d9b77a99;font-style:italic;font-size:2.4rem;color:#ecd4a4;transform-origin:left;backface-visibility:hidden;transition:transform 1.8s .5s cubic-bezier(.6,0,.3,1)}
+.open .cover{transform:rotateY(-165deg)}.open{transform:scale(1.18)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+
+#hola{justify-content:center}
+#hola>div{background:#EEBDF0;color:#3a2440;border-radius:40px;padding:38px 28px;max-width:27rem;box-shadow:0 30px 70px #0009,0 0 60px #eebdf033;transition:transform 1.1s,opacity .9s}
+#hola:not(.on)>div{transform:scale(.92) translateY(-12px);opacity:0}
+#hola h1{text-shadow:none}#hola p{color:#4d3153;font:300 1.02rem/1.65 Jost,system-ui,sans-serif}
+#hola .intro{font:italic 400 1.25rem "Cormorant Garamond",serif}#hola .lead{font-weight:400;font-size:1.15rem;color:#3a2440}
+#hola button{background:#F0ECBD;color:#3a2440;border:0;border-radius:99px;box-shadow:0 8px 22px #6b3a7040;font-family:Jost,system-ui,sans-serif;font-size:1.05rem}
+#ramo canvas{max-width:none;transition:opacity 2.2s .4s,transform 2.6s .4s;opacity:0;transform:scale(.94)}
+#ramo.on canvas{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<main id="hola" class="screen on"><div>
+  <p class="intro" data-t="intro"></p>
+  <h1 data-t="nombre"></h1>
+  <p class="lead" data-t="saludo"></p>
+  <p data-t="mensaje"></p>
+  <button id="go">Ver tu regalo</button>
+</div></main>
+
+<section id="ramo" class="screen">
+  <canvas tabindex="0" role="img" aria-label="Ramo de flores de colores que puedes girar"></canvas>
+  <p data-t="pista"></p>
+  <button id="abrir">Abrir</button>
+</section>
+
+<section id="libro" class="screen"></section>
+<div id="veil" aria-hidden="true"><div class="book"><div class="page"></div><div class="cover" data-t="nombre"></div></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ============ EDITA AQUÍ ============ */
+const BOOK_URL = "20.pdf";          // enlace de Canva o ruta de un PDF, ej. "libro.pdf"
+const BOOK_MODE = "interno";  // "externo" = ir al enlace · "interno" = verlo dentro de la página
+const TEXTOS = {
+  nombre: "Fergie",
+  intro: "Para: Fergie, con mucho amor, De: Yoyo",
+  saludo: "Feliz cumpleaños.",
+  mensaje: "Me alegra que existas y me alegra poder verte crecer, gracias por tu forma de ser, por las risas y cada momento que haces especial. Espero que tus veinte te traigan días que se sientan tuyos y razones de sobra para sonreír.",
+  pista: "Te amo.",
+  espera: "Tu regalo todavía se está preparando",
+  espera2: "Vuelve en un ratito. Lo bonito también se toma su tiempo."
+};
+/* ==================================== */
+
+const $ = s => document.querySelector(s);
+document.querySelectorAll("[data-t]").forEach(e => e.textContent = TEXTOS[e.dataset.t]);
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let active = "hola";
+function show(id){
+  active = id;
+  document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id));
+  if(id === "ramo"){ resize(); start(); }
+}
+
+/* ---------- Ramo 3D: cada carácter es un punto sobre la superficie de un pétalo ---------- */
+let seed = 7, active_t = 0;
+const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const cv = $("canvas");
+let R3, scene, cam, bouquet, U, dust, running = false;
+let yaw = 0, pitch = .28, vy = 0, vp = 0, drag = null, idle = 9, last = 0, grow = 0;
+
+const CHARS = "@#%&*+=:|•oO✿❁~§teamo";
+const PI = Math.PI;
+function resize(){
+  if(!R3) return;
+  const w = cv.clientWidth, h = cv.clientHeight; if(!w || !h) return;
+  R3.setSize(w,h,false); cam.aspect = w/h;
+  const tan = Math.tan(16*PI/180);
+  cam.position.z = Math.max(1.5, 1.22/cam.aspect)/tan + .5;
+  cam.updateProjectionMatrix();
+  U.uPx.value = h*R3.getPixelRatio()/(2*tan);
+}
+
+function build(){
+  const V = THREE.Vector3, K = h => new THREE.Color(h);
+  const pos=[], nor=[], col=[], chr=[], siz=[], mp=[], mc=[];
+  const dot = (p,n,c,ch,s) => { pos.push(p.x,p.y,p.z); nor.push(n.x,n.y,n.z); col.push(c.r,c.g,c.b); chr.push(CHARS.indexOf(ch)); siz.push(s*(.85+rnd()*.3)); };
+  // superficie paramétrica: caracteres encima y una base oscura debajo que da volumen y oclusión
+  function surface(M, f, color, nu, nv, ch, s){
+    const at = (u,v) => f(u,v).applyMatrix4(M);
+    for(let i=0;i<nu;i++) for(let j=0;j<nv;j++){
+      const u=(i+.5)/nu, v=(j+.5+(rnd()-.5)*.5)/nv*2-1, p=at(u,v);
+      const n = at(u+.01,v).sub(p).cross(at(u,v+.02).sub(p)).normalize();
+      dot(p,n,color(u,v), typeof ch==="function" ? ch(u,v,i,j) : ch, s);
+    }
+    for(let i=0;i<8;i++) for(let j=0;j<4;j++){
+      const q = [[i,j],[i+1,j],[i+1,j+1],[i,j],[i+1,j+1],[i,j+1]];
+      for(const [a,b] of q){ const u=a/8, v=b/2-1, p=at(u,v), c=color(u,v).clone().multiplyScalar(.48); mp.push(p.x,p.y,p.z); mc.push(c.r,c.g,c.b); }
+    }
+  }
+  const mix = (a,b,t) => a.clone().lerp(b, Math.max(0,Math.min(1,t)));
+  const place = (c,n,spin=rnd()*6, s=1) => new THREE.Matrix4().compose(c,
+    new THREE.Quaternion().setFromUnitVectors(new V(0,0,1), n).multiply(new THREE.Quaternion().setFromAxisAngle(new V(0,0,1), spin)), new V(s,s,s));
+  const polar = (a,r,side,z) => new V(Math.cos(a)*r - Math.sin(a)*side, Math.sin(a)*r + Math.cos(a)*side, z);
+  function curve(M, pts, c, ch, s, m){
+    const cu = new THREE.QuadraticBezierCurve3(...pts);
+    for(let i=0;i<=m;i++) dot(cu.getPoint(i/m).applyMatrix4(M), new V(0,0,1), c, ch, s);
+  }
+
+  function lily(M, deep, light){
+    const throat=K("#e9f08a"), mid=K(deep), edge=K(light), spot=K("#8e1248");
+    for(let i=0;i<6;i++){
+      const inner=i%2, a=i*PI/3, L=inner?.47:.5, W=inner?.14:.105;
+      surface(M, (u,v) => {
+        const w = v*W*Math.pow(Math.sin(PI*Math.pow(u,.8)*.985),.9);
+        return polar(a, L*(u-.08*u*u*u), w, L*(.75*u-.55*u*u*u) + .4*w*w/W - (inner?0:.025) + .006*Math.sin(u*22)*Math.abs(v));
+      }, (u,v) => {
+        if(Math.abs(v)<.09 && u<.85) return mix(throat,edge,u);
+        if(u<.55 && Math.abs(v)<.6 && rnd()<.09) return spot;
+        const c = mix(mid,edge, Math.abs(v)*.7 + u*u*.55 - .15);
+        return mix(throat,c,u*3.2-.15);
+      }, 34, 15, (u,v) => Math.abs(v)<.09 ? "|" : Math.abs(v)>.85 ? "#" : "=&%*+="[(rnd()*6)|0], .031);
+    }
+    for(let i=0;i<6;i++){
+      const a=i*PI/3+.5, end=polar(a,.17,0,.34+rnd()*.06);
+      curve(M,[new V(), polar(a,.04,0,.22), end], K("#e4f7a8"), ":", .024, 16);
+      for(let k=0;k<9;k++) dot(end.clone().add(new V((rnd()-.5)*.035,(rnd()-.5)*.025,rnd()*.02)).applyMatrix4(M), new V(0,0,1), K(k%3?"#c65a1e":"#ffab3d"), "•", .032);
+    }
+  }
+  function rose(M, deep, light){
+    const a0=K(deep), a1=K(light);
+    [[3,.045,.13,0],[3,.075,.14,.008],[4,.105,.14,.02],[5,.14,.13,.05],[5,.175,.12,.085],[6,.2,.1,.13]].forEach(([n,r,ht,flare],k) => {
+      for(let i=0;i<n;i++){
+        const a = i*2*PI/n + k*1.3, span = 2*PI/n*1.45;
+        surface(M, (u,v) => {
+          const top = u*(1-.22*v*v), rr = r*(.25+.75*Math.sin(top*PI/2)) + flare*top*top*top + i*.002;
+          return polar(a + v*span/2, rr, 0, ht*top - k*.014 + .03);
+        }, (u,v) => mix(a0,a1, u*u*.75 + k*.07 - .1 + (u>.9?.35:0)), 11, 13, u => u>.9 ? "@" : "&%§8o@"[(rnd()*4)|0], .03);
+      }
+    });
+  }
+  function blossom(M, hex, r){
+    const c=K(hex), white=K("#ffffff");
+    for(let i=0;i<5;i++) surface(M, (u,v) => polar(i*2*PI/5, u*r, v*r*.48*Math.sin(PI*Math.min(.92,u)), .35*r*u*u),
+      u => mix(c,white,.55-u), 7, 5, "o", .024);
+    for(let i=0;i<8;i++) dot(new V((rnd()-.5)*.02,(rnd()-.5)*.02,.015).applyMatrix4(M), new V(0,0,1), K("#ffd84a"), "•", .026);
+  }
+  function ball(c, r, hex, ch){
+    for(let i=0;i<260;i++){
+      const y=1-2*(i+.5)/260, a=i*2.39996, q=Math.sqrt(1-y*y), n=new V(Math.cos(a)*q,y,Math.sin(a)*q);
+      dot(c.clone().addScaledVector(n, r*(.85+rnd()*.2)), n, K(hex).multiplyScalar(.7+rnd()*.5), ch, .026);
+    }
+  }
+  function bud(M, hex){
+    const c=K(hex), g=K("#7fae55");
+    for(let i=0;i<3;i++) surface(M, (u,v) => polar(i*2.1 + v*1.15, .065*Math.sin(PI*(.08+u*.9))*(1-.25*v*v), 0, u*.25),
+      u => mix(g,c,u*1.6), 16, 9, "|", .026);
+  }
+  function leaf(M, hex, L, W){
+    const c=K(hex), vein=K("#c5e89a");
+    surface(M, (u,v) => new V(v*W*Math.sin(PI*u), u*L, -.14*u*u + .25*v*v*W), (u,v) => Math.abs(v)<.1 ? vein : mix(c.clone().multiplyScalar(.7),c,u+Math.abs(v)*.3),
+      24, 9, (u,v) => Math.abs(v)<.1 ? "|" : "=~+"[(rnd()*3)|0], .028);
+  }
+
+  const center = new V(0,.22,0), tie = new V(0,-.72,0);
+  const dir = (az,el) => new V(Math.sin(az*PI/180)*Math.cos(el*PI/180), Math.sin(el*PI/180), Math.cos(az*PI/180)*Math.cos(el*PI/180));
+  const heads = [];
+  const put = (az,el,R) => { const n=dir(az,el), p=center.clone().addScaledVector(n,R); heads.push(p); return [p,n]; };
+  // lirios rosados grandes (y dos crema)
+  [[-12,18,"#ec4f8e","#ffc6da"],[62,-4,"#e8548f","#ffd0e0"],[-92,28,"#f06a9e","#ffd9e6"],[152,14,"#ec4f8e","#ffc6da"],[-158,44,"#e8548f","#ffd0e0"],[35,62,"#e9c9a0","#fff6e6"],[108,36,"#e9c9a0","#fff6e6"]]
+    .forEach(([a,e,d,l]) => { const [p,n]=put(a,e,.7); lily(place(p,n), d, l); });
+  // rosas amarillas y rosadas
+  [[30,20,1],[-46,-6,1],[-28,52,1],[6,-22,0],[100,8,1],[-128,4,0],[180,42,1],[-70,62,0],[132,-8,1],[78,52,0],[0,84,1],[-175,-4,0]]
+    .forEach(([a,e,y]) => { const [p,n]=put(a,e,.73); rose(place(p,n,rnd()*6,1.08), y?"#e8920c":"#c92f68", y?"#ffe979":"#ffb3cc"); });
+  // ramilletes de flores pequeñas
+  const tones=["#8b5cf0","#c9a0ff","#ffffff","#ff7fb0","#a9b8ff","#7b3fc4"];
+  for(let i=0;i<34;i++){
+    const az=i*137.5, el=-24+rnd()*104, hex=tones[i%6];
+    for(let k=0;k<4;k++){ const n=dir(az+(rnd()-.5)*18, el+(rnd()-.5)*16); blossom(place(center.clone().addScaledVector(n,.69+rnd()*.14),n), hex, .05+rnd()*.022); }
+  }
+  [[14,42],[-66,14],[72,20],[195,2],[-112,46],[48,-24]].forEach(([a,e]) => { const [p]=put(a,e,.68); ball(p,.085,"#a6cf3c","*"); });
+  [[-6,68,"#fff1f2"],[82,26,"#fff1f2"],[-80,-10,"#c6e27a"],[52,40,"#ffc1d6"],[170,66,"#fff1f2"],[-140,30,"#c6e27a"]]
+    .forEach(([a,e,h]) => { const n=dir(a,e); bud(place(center.clone().addScaledVector(n,.76),n), h); });
+  // follaje: hojas largas y eucalipto
+  for(let i=0;i<34;i++){
+    const n=dir(i*137.5+60, -34+rnd()*70), round=i%3===0;
+    leaf(place(center.clone().addScaledVector(n,round?.72:.45), n.clone().add(new V(0,1.2,0)).normalize(), 0).multiply(new THREE.Matrix4().makeRotationX(-PI/2)),
+      round?"#8fbfa8":["#2f8f4e","#63b35c"][i%2], round?.22:.52, round?.095:.07);
+  }
+  // tallos que se unen en el lazo
+  const I=new THREE.Matrix4();
+  heads.forEach((p,i) => {
+    const end=new V(p.x*.26+(rnd()-.5)*.12, -1.38+rnd()*.14, p.z*.26+(rnd()-.5)*.12), g=K(["#2e8048","#57a54e","#83b95a"][i%3]);
+    for(const o of [-.008,.008]){
+      const d=new V(o,0,o);
+      curve(I,[tie.clone().add(d), tie.clone().lerp(p,.3), p.clone().lerp(tie,.12)], g,"|",.026,30);
+      curve(I,[tie.clone().add(d), tie.clone().lerp(end,.5), end.clone().add(d)], g,"|",.028,24);
+    }
+  });
+  // lazo y cintas
+  const silk = h => () => K(h);
+  surface(I,(u,v) => new V(Math.cos(u*2*PI)*.14, -.74+v*.055, Math.sin(u*2*PI)*.14), silk("#eebdf0"), 70, 9, "=", .026);
+  [[-.1,-.2,"#eebdf0"],[.02,.06,"#f0ecbd"],[.11,.26,"#f4a9a0"]].forEach(([x,dx,h],i) =>
+    surface(I,(u,v) => new V(x+dx*u+v*.028+.04*Math.sin(u*7+i), -.76-u*(.72+i*.07), .16+.06*Math.sin(u*5+i)), silk(h), 55, 4, ":", .024));
+
+  // textura con los caracteres
+  const a=document.createElement("canvas"); a.width=a.height=256;
+  const x=a.getContext("2d"); x.fillStyle="#fff"; x.strokeStyle="#fff"; x.lineWidth=2; x.textAlign="center"; x.textBaseline="middle"; x.font="bold 58px monospace";
+  [...CHARS].forEach((c,i) => { const px=i%4*64+32, py=(i>>2)*64+34; x.fillText(c,px,py); x.strokeText(c,px,py); });
+  const tex=new THREE.CanvasTexture(a); tex.flipY=false;
+  U={uTex:{value:tex},uPx:{value:1000},uGrow:{value:0}};
+
+  const geo=new THREE.BufferGeometry(), attr=(n,d,s)=>geo.setAttribute(n,new THREE.Float32BufferAttribute(d,s));
+  attr("position",pos,3); attr("normal",nor,3); attr("tint",col,3); attr("ch",chr,1); attr("size",siz,1);
+  const vs = m => `attribute vec3 tint; attribute float ch,size; uniform float uPx,uGrow; varying vec3 vC; varying float vI;
+    void main(){ vec4 mv=modelViewMatrix*vec4(position,1.); vec3 n=normalize(normalMatrix*normal);
+      if(dot(n,-mv.xyz)<0.) n=-n;
+      float l=.56+.46*max(dot(n,normalize(vec3(-.4,.6,.7))),0.);
+      float depth=clamp(1.+(mv.z-(modelViewMatrix*vec4(0.,0.,0.,1.)).z)*.28,.55,1.15);
+      vC=tint*l*depth; vI=ch; gl_Position=projectionMatrix*mv; gl_PointSize=size*uGrow*uPx*${m}/-mv.z; }`;
+  const chars=new THREE.ShaderMaterial({uniforms:U, vertexShader:vs("1.15"), fragmentShader:`uniform sampler2D uTex; varying vec3 vC; varying float vI;
+    void main(){ float i=floor(vI+.5); if(texture2D(uTex,(vec2(mod(i,4.),floor(i/4.))+gl_PointCoord)/4.).a<.35) discard; gl_FragColor=vec4(vC,1.); }`});
+  const glow=new THREE.ShaderMaterial({uniforms:U, vertexShader:vs("3.6"), transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
+    fragmentShader:`varying vec3 vC; void main(){ float d=length(gl_PointCoord-.5)*2.; gl_FragColor=vec4(vC,max(0.,1.-d)*.015); }`});
+  const soft=geo.clone(), every=[]; for(let i=0;i<pos.length/3;i+=6) every.push(i); soft.setIndex(every);
+
+  const mg=new THREE.BufferGeometry();
+  mg.setAttribute("position",new THREE.Float32BufferAttribute(mp,3)); mg.setAttribute("color",new THREE.Float32BufferAttribute(mc,3));
+  const base=new THREE.Mesh(mg,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:2,polygonOffsetUnits:4}));
+  bouquet=new THREE.Group(); bouquet.add(base, new THREE.Points(geo,chars), new THREE.Points(soft,glow)); scene.add(bouquet);
+
+  // partículas de luz
+  const dp=[], ph=[];
+  for(let i=0;i<80;i++){ const n=dir(rnd()*360, -70+rnd()*150), r=1.25+rnd()*.6; dp.push(n.x*r, n.y*r*1.15, n.z*r); ph.push(rnd()*100); }
+  const dg=new THREE.BufferGeometry(); dg.setAttribute("position",new THREE.Float32BufferAttribute(dp,3)); dg.setAttribute("ph",new THREE.Float32BufferAttribute(ph,1));
+  dust=new THREE.ShaderMaterial({uniforms:{uT:{value:0},uPx:U.uPx}, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending,
+    vertexShader:`attribute float ph; uniform float uT,uPx; varying float vA; void main(){ vec3 p=position+.07*vec3(sin(uT*.21+ph),sin(uT*.17+ph*2.),cos(uT*.19+ph));
+      vec4 mv=modelViewMatrix*vec4(p,1.); vA=pow(.5+.5*sin(uT*.45+ph*3.),2.); gl_Position=projectionMatrix*mv; gl_PointSize=(.018+mod(ph,7.)*.004)*uPx/-mv.z; }`,
+    fragmentShader:`varying float vA; void main(){ float d=length(gl_PointCoord-.5)*2.; gl_FragColor=vec4(1.,.98,.94,(smoothstep(.35,.1,d)+max(0.,1.-d)*.3)*vA); }`});
+  scene.add(new THREE.Points(dg,dust));
+}
+
+function init(){
+  try{
+    R3=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:false});
+    R3.setPixelRatio(Math.min(devicePixelRatio||1,2));
+    scene=new THREE.Scene(); cam=new THREE.PerspectiveCamera(32,1,.1,30);
+    build(); resize(); new ResizeObserver(() => { resize(); if(!running) render(performance.now()); }).observe(cv);
+  }catch(e){ R3=null; console.error(e); $("#ramo p").textContent="No se pudo mostrar el ramo. Prueba abrir el enlace en Chrome o Safari."; }
+}
+function render(now){
+  const t=now/1000;
+  bouquet.rotation.set(pitch, yaw, calm?0:Math.sin(t*.35)*.015);
+  bouquet.position.y = calm?0:Math.sin(t*.7)*.025;
+  U.uGrow.value = 1-Math.pow(1-grow,3);
+  bouquet.scale.setScalar(.82+.18*U.uGrow.value);
+  dust.uniforms.uT.value = calm?3:t;
+  R3.render(scene,cam);
+}
+function loop(now){
+  if(active!=="ramo"){ running=false; return; }
+  const dt=Math.min(.05,(now-last)/1000||0); last=now;
+  grow = calm?1:Math.min(1,grow+dt/2.8);
+  if(!drag){
+    idle+=dt;
+    const ease=Math.min(1,Math.max(0,(idle-1)/4));
+    yaw+=vy*dt+(calm?0:.11*ease*dt); pitch+=vp*dt;
+    vy*=Math.exp(-2.2*dt); vp*=Math.exp(-3*dt);
+    pitch+=(.28-pitch)*ease*dt*.7;
+    pitch=Math.max(-.45,Math.min(1.1,pitch));
+  }
+  render(now); requestAnimationFrame(loop);
+}
+function start(){ if(!R3) init(); if(R3 && !running){ running=true; last=performance.now(); requestAnimationFrame(loop); } }
+
+cv.addEventListener("pointerdown", e => { drag={x:e.clientX,y:e.clientY,t:e.timeStamp}; vy=vp=0; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener("pointermove", e => {
+  if(!drag) return;
+  const dx=(e.clientX-drag.x)*.007, dy=(e.clientY-drag.y)*.005, dt=Math.max(16,e.timeStamp-drag.t)/1000;
+  yaw+=dx; pitch=Math.max(-.45,Math.min(1.1,pitch+dy));
+  vy=Math.max(-1.8,Math.min(1.8,dx/dt*.5)); vp=Math.max(-1,Math.min(1,dy/dt*.4));
+  drag={x:e.clientX,y:e.clientY,t:e.timeStamp};
+});
+const release = e => { if(drag && e.timeStamp-drag.t>100) vy=vp=0; drag=null; idle=0; };
+cv.addEventListener("pointerup",release); cv.addEventListener("pointercancel",release);
+cv.addEventListener("keydown", e => { const d={ArrowLeft:-.2,ArrowRight:.2}[e.key]; if(d){ yaw+=d; idle=0; } });
+
+/* ---------- Libro ---------- */
+const veil = $("#veil"), book = $(".book"), libro = $("#libro");
+let busy = false;
+function reveal(){
+  busy = false; veil.classList.remove("on"); book.classList.remove("open");
+}
+function safeURL(){
+  const u = BOOK_URL.trim();
+  if(!u) return "";
+  const full = new URL(u, location.href);
+  return ["http:","https:","file:"].includes(full.protocol) ? full.href : "";
+}
+function openBook(){
+  const url = safeURL();
+  if(url && BOOK_MODE === "externo"){ location.assign(url); return; }
+  libro.innerHTML = url
+    ? `<iframe title="Libro de cumpleaños" allowfullscreen></iframe><div><button class="back">Volver al ramo</button><a class="link" target="_blank" rel="noopener">Abrir en grande</a></div>`
+    : `<div class="msg"><h2></h2><p></p><button class="back">Volver al ramo</button></div>`;
+  if(url){ libro.querySelector("iframe").src = url; libro.querySelector("a").href = url; }
+  else { libro.querySelector("h2").textContent = TEXTOS.espera; libro.querySelector("p").textContent = TEXTOS.espera2; }
+  libro.querySelector(".back").onclick = () => show("ramo");
+  show("libro"); reveal();
+}
+$("#go").onclick = () => show("ramo");
+$("#abrir").onclick = () => {
+  if(busy) return; busy = true;
+  veil.classList.add("on");
+  setTimeout(() => book.classList.add("open"), calm ? 0 : 500);
+  setTimeout(openBook, calm ? 100 : 3000);
+};
+addEventListener("pageshow", e => { if(e.persisted) reveal(); }); // al volver con "atrás"
+</script>
+</body>
+</html>
